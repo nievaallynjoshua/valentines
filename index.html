@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Valentine's Day ❤️</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #fff5f7 0%, #ffe5e9 100%);
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3 {
+        font-family: "Playfair Display", serif;
+      }
+
+      /* Floating Hearts Animation */
+      .heart {
+        position: fixed;
+        font-size: 24px;
+        opacity: 0;
+        animation: float 8s infinite;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      @keyframes float {
+        0% {
+          transform: translateY(100vh) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.6;
+        }
+        90% {
+          opacity: 0.6;
+        }
+        100% {
+          transform: translateY(-100px) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .heart:nth-child(1) {
+        left: 10%;
+        animation-delay: 0s;
+      }
+      .heart:nth-child(2) {
+        left: 25%;
+        animation-delay: 2s;
+      }
+      .heart:nth-child(3) {
+        left: 40%;
+        animation-delay: 4s;
+      }
+      .heart:nth-child(4) {
+        left: 55%;
+        animation-delay: 1s;
+      }
+      .heart:nth-child(5) {
+        left: 70%;
+        animation-delay: 3s;
+      }
+      .heart:nth-child(6) {
+        left: 85%;
+        animation-delay: 5s;
+      }
+
+      /* Fade-in Animation */
+      .fade-in {
+        animation: fadeIn 1.5s ease-in;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Card Hover Effects */
+      .card-hover {
+        transition: all 0.3s ease;
+      }
+
+      .card-hover:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 20px 40px rgba(139, 0, 0, 0.15);
+      }
+
+      /* Button Pulse */
+      .btn-pulse {
+        animation: pulse 2s infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+      }
+
+      /* Timeline Styles */
+      .timeline-item::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(to bottom, #ffb6c1, #8b0000);
+      }
+
+      .timeline-dot {
+        width: 20px;
+        height: 20px;
+        background: #8b0000;
+        border-radius: 50%;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        border: 4px solid #fff5f7;
+        z-index: 2;
+      }
+
+      /* Image Placeholder */
+      .image-placeholder {
+        background: linear-gradient(135deg, #ffe5e9 0%, #ffb6c1 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #8b0000;
+        font-size: 14px;
+      }
+
+      /* Date Night Card */
+      .date-card {
+        min-height: 200px;
+        background: white;
+        border-radius: 16px;
+        padding: 2rem;
+        box-shadow: 0 10px 30px rgba(139, 0, 0, 0.1);
+        transition: all 0.5s ease;
+      }
+
+      .date-card.show {
+        animation: slideIn 0.5s ease;
+      }
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Floating Hearts -->
+    <div class="heart">💖</div>
+    <div class="heart">💕</div>
+    <div class="heart">❤️</div>
+    <div class="heart">💗</div>
+    <div class="heart">💝</div>
+    <div class="heart">💘</div>
+
+    <!-- Hero Header -->
+    <header
+      class="min-h-screen flex items-center justify-center px-4 relative overflow-hidden"
+    >
+      <div class="text-center fade-in z-10">
+        <h1 class="text-5xl md:text-7xl font-bold text-red-900 mb-4">
+          Happy Valentine's Day, <span class="text-pink-500">My Angel</span> ❤️
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-700 mt-6 font-light">
+          A digital space for our favorite moments
+        </p>
+        <div class="mt-8">
+          <svg
+            class="w-8 h-8 mx-auto animate-bounce text-pink-500"
+            fill="currentColor"
+            viewBox="0 0 20 20"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </div>
+      </div>
+    </header>
+
+    <!-- Our Story Timeline -->
+    <section class="py-20 px-4 bg-gradient-to-b from-transparent to-pink-50">
+      <div class="max-w-4xl mx-auto">
+        <h2
+          class="text-4xl md:text-5xl font-bold text-center text-red-900 mb-16 fade-in"
+        >
+          Our Story 💕
+        </h2>
+
+        <div class="relative timeline-item">
+          <!-- Timeline Line (handled by CSS) -->
+
+          <!-- Event 1 -->
+          <div class="mb-16 md:mb-24 relative">
+            <div class="timeline-dot"></div>
+            <div class="md:w-1/2 md:pr-12 md:text-right md:ml-auto">
+              <div class="card-hover bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                <div class="image-placeholder w-full h-48 rounded-lg mb-4">
+                  <img
+                    src="Date 1.jpg"
+                    class="w-full h-48 object-cover rounded-lg mb-4"
+                    alt="Memory"
+                  />
+                </div>
+                <h3 class="text-2xl font-bold text-red-900 mb-2">
+                  Our Movie Date
+                </h3>
+                <p class="text-gray-600">You're my favorite movie :3</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event 2 -->
+          <div class="mb-16 md:mb-24 relative">
+            <div class="timeline-dot"></div>
+            <div class="md:w-1/2 md:pl-12">
+              <div class="card-hover bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                <div class="image-placeholder w-full h-48 rounded-lg mb-4">
+                  <img
+                    src="Date 2.jpg"
+                    class="w-full h-48 object-cover rounded-lg mb-4"
+                    alt="Memory"
+                  />
+                </div>
+                <h3 class="text-2xl font-bold text-red-900 mb-2">
+                  Photobooth Date
+                </h3>
+                <p class="text-gray-600">
+                  I can't wait to make more memories with you
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Event 3 -->
+          <div class="mb-8 relative">
+            <div class="timeline-dot"></div>
+            <div class="md:w-1/2 md:pr-12 md:text-right md:ml-auto">
+              <div class="card-hover bg-white rounded-2xl shadow-lg p-6 md:p-8">
+                <div class="image-placeholder w-full h-48 rounded-lg mb-4">
+                  <img
+                    src="Date 3.jpg"
+                    class="w-full h-48 object-cover rounded-lg mb-4"
+                    alt="Memory"
+                  />
+                </div>
+                <h3 class="text-2xl font-bold text-red-900 mb-2">
+                  Stay In Date
+                </h3>
+                <p class="text-gray-600">
+                  Your kisses and cuddles are the best... YUM!
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why I Love You -->
+    <section class="py-20 px-4 bg-pink-50">
+      <div class="max-w-6xl mx-auto">
+        <h2
+          class="text-4xl md:text-5xl font-bold text-center text-red-900 mb-16"
+        >
+          Why I Love You 💗
+        </h2>
+
+        <div
+          class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8"
+        >
+          <!-- Reason 1 -->
+          <div
+            class="card-hover bg-white rounded-2xl shadow-lg p-8 text-center"
+          >
+            <div class="text-5xl mb-4">✨</div>
+            <h3 class="text-xl font-bold text-red-900 mb-3">[Reason 1]</h3>
+            <p class="text-gray-600">Your smile and jokes brightens my life</p>
+          </div>
+
+          <!-- Reason 2 -->
+          <div
+            class="card-hover bg-white rounded-2xl shadow-lg p-8 text-center"
+          >
+            <div class="text-5xl mb-4">🌟</div>
+            <h3 class="text-xl font-bold text-red-900 mb-3">[Reason 2]</h3>
+            <p class="text-gray-600">
+              You make me laugh and enjoy my corny jokes hehe
+            </p>
+          </div>
+
+          <!-- Reason 3 -->
+          <div
+            class="card-hover bg-white rounded-2xl shadow-lg p-8 text-center"
+          >
+            <div class="text-5xl mb-4">💫</div>
+            <h3 class="text-xl font-bold text-red-900 mb-3">[Reason 3]</h3>
+            <p class="text-gray-600">
+              Your presence inspires me daily to go on and fight for our future
+            </p>
+          </div>
+
+          <!-- Reason 4 -->
+          <div
+            class="card-hover bg-white rounded-2xl shadow-lg p-8 text-center"
+          >
+            <div class="text-5xl mb-4">🌸</div>
+            <h3 class="text-xl font-bold text-red-900 mb-3">[Reason 4]</h3>
+            <p class="text-gray-600">
+              You understand me even if no one really believes in me
+            </p>
+          </div>
+
+          <!-- Reason 5 -->
+          <div
+            class="card-hover bg-white rounded-2xl shadow-lg p-8 text-center"
+          >
+            <div class="text-5xl mb-4">🎀</div>
+            <h3 class="text-xl font-bold text-red-900 mb-3">[Reason 5]</h3>
+            <p class="text-gray-600">
+              Your strength amazes me and inspires me everyday
+            </p>
+          </div>
+
+          <!-- Reason 6 -->
+          <div
+            class="card-hover bg-white rounded-2xl shadow-lg p-8 text-center"
+          >
+            <div class="text-5xl mb-4">🌺</div>
+            <h3 class="text-xl font-bold text-red-900 mb-3">[Reason 6]</h3>
+            <p class="text-gray-600">
+              You're my best friend, my lover, my soulmate, and everything
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Date Night Generator -->
+    <section class="py-20 px-4 bg-gradient-to-b from-pink-50 to-transparent">
+      <div class="max-w-2xl mx-auto text-center">
+        <h2 class="text-4xl md:text-5xl font-bold text-red-900 mb-8">
+          Date Night Ideas 🎉
+        </h2>
+        <p class="text-gray-700 mb-12 text-lg">
+          Can't decide what to do? Let me help you choose our next adventure!
+        </p>
+
+        <button
+          id="generateBtn"
+          class="btn-pulse bg-gradient-to-r from-pink-500 to-red-600 text-white px-8 py-4 rounded-full text-xl font-semibold shadow-lg hover:shadow-2xl transition-all duration-300 hover:scale-105"
+        >
+          ✨ Generate Date Idea
+        </button>
+
+        <div id="dateIdeaCard" class="date-card mt-12 hidden">
+          <div class="text-6xl mb-4" id="dateEmoji">🎭</div>
+          <h3 class="text-2xl font-bold text-red-900 mb-4" id="dateTitle">
+            Date Night Idea
+          </h3>
+          <p class="text-gray-600 text-lg" id="dateDescription">
+            Click the button to get started!
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+      class="py-12 px-4 bg-gradient-to-r from-pink-500 to-red-600 text-white text-center"
+    >
+      <p class="text-2xl md:text-3xl font-bold mb-4">
+        I love you to the moon and back 🌙✨
+      </p>
+      <p class="text-pink-100">Forever and always, Your Baby Allyn</p>
+    </footer>
+
+    <script>
+      // Date Night Generator
+      const dateIdeas = [
+        {
+          emoji: "😻",
+          title: "Sexy Stuff",
+          description: "We do sexy stuff together hehe, iykyk 👀",
+        },
+        {
+          emoji: "🎬",
+          title: "Watching Stuff",
+          description: "Movie Marathon night or Anime Marathon Night",
+        },
+        {
+          emoji: "🎮",
+          title: "Gaming Stuff",
+          description: "Playing any games that we like hehe",
+        },
+      ];
+
+      const generateBtn = document.getElementById("generateBtn");
+      const dateCard = document.getElementById("dateIdeaCard");
+      const dateEmoji = document.getElementById("dateEmoji");
+      const dateTitle = document.getElementById("dateTitle");
+      const dateDescription = document.getElementById("dateDescription");
+
+      generateBtn.addEventListener("click", () => {
+        // Random selection
+        const randomIdea =
+          dateIdeas[Math.floor(Math.random() * dateIdeas.length)];
+
+        // Hide card first for animation
+        dateCard.classList.remove("show");
+        dateCard.classList.add("hidden");
+
+        // Update content after a brief delay
+        setTimeout(() => {
+          dateEmoji.textContent = randomIdea.emoji;
+          dateTitle.textContent = randomIdea.title;
+          dateDescription.textContent = randomIdea.description;
+
+          // Show with animation
+          dateCard.classList.remove("hidden");
+          setTimeout(() => dateCard.classList.add("show"), 10);
+        }, 200);
+      });
+
+      // Smooth scroll for anchor links
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute("href"));
+          if (target) {
+            target.scrollIntoView({ behavior: "smooth" });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
